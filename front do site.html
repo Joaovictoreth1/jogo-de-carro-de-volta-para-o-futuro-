@@ -765,7 +765,14 @@
 
         let gameState = 'MENU'; // 'MENU', 'PLAYING', 'PAUSED', 'GAMEOVER'
         let score = 0;
-        let highScore = parseInt(localStorage.getItem('sunset_delorean_highscore') || '0', 10);
+        const highScoreKey = 'sunset_delorean_highscore';
+        let highScore = 0;
+        try {
+            const saved = Number(localStorage.getItem(highScoreKey));
+            if (Number.isSafeInteger(saved) && saved >= 0) highScore = saved;
+        } catch {
+            // Continue sem persistência quando o armazenamento está indisponível.
+        }
         let maxComboReached = 1;
         let timeJumpsCount = 0;
         let currentEraIndex = 0;
@@ -1952,7 +1959,11 @@
                 const finalPts = Math.floor(score);
                 if (finalPts > highScore) {
                     highScore = finalPts;
-                    localStorage.setItem('sunset_delorean_highscore', highScore.toString());
+                    try {
+                        localStorage.setItem(highScoreKey, highScore.toString());
+                    } catch {
+                        // O recorde continua disponível durante esta sessão.
+                    }
                     ui.highScore.innerText = highScore.toString().padStart(6, '0');
                     document.getElementById('new-record-badge').style.display = 'block';
                 }
