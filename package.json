@@ -1,0 +1,13 @@
+{
+  "name": "sunset-race",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "html-validate \"front do site.html\" && node tests/check-scripts.mjs",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "html-validate": "11.22.1"
+  }
+}
